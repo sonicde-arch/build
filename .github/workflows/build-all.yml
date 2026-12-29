@@ -242,6 +242,46 @@ jobs:
       branch: ${{ inputs.branch }}
     secrets: inherit
 
+  sonic-connect:
+    if: |
+      !failure() && !cancelled() &&
+      contains(fromJSON(needs._setup.outputs.packages), 'sonic-connect')
+    uses: ./.github/workflows/build-package.yml
+    needs:
+      - _setup
+      - sonic-frameworks-app-info
+      - sonic-frameworks-cmake-modules
+      - sonic-frameworks-color-scheme
+      - sonic-frameworks-core-addons
+      - sonic-frameworks-crash-handler
+      - sonic-frameworks-data-models
+      - sonic-frameworks-dbus
+      - sonic-frameworks-device-integration
+      - sonic-frameworks-gui-addons
+      - sonic-frameworks-icon-themes
+      - sonic-frameworks-internationalization
+      - sonic-frameworks-io
+      - sonic-frameworks-logging
+      - sonic-frameworks-modemmanager
+      - sonic-frameworks-notifications
+      - sonic-frameworks-package
+      - sonic-frameworks-progress-ui
+      - sonic-frameworks-qml-bridge
+      - sonic-frameworks-quick-desktop-style
+      - sonic-frameworks-quick-ui
+      - sonic-frameworks-quick-ui-addons
+      - sonic-frameworks-settings
+      - sonic-frameworks-settings-utils
+      - sonic-frameworks-status-notification
+      - sonic-frameworks-widgets-addons
+      - sonic-frameworks-windowsystem
+      - sonic-interface-libraries
+      - sonic-pulseaudio-library
+    with:
+      package: sonic-connect
+      branch: ${{ inputs.branch }}
+    secrets: inherit
+
   sonic-crypto-library:
     if: |
       !failure() && !cancelled() &&
@@ -656,6 +696,34 @@ jobs:
       - sonic-frameworks-widgets-addons
     with:
       package: sonic-frameworks-bookmarks
+      branch: ${{ inputs.branch }}
+    secrets: inherit
+
+  sonic-frameworks-bookmarks-edit:
+    if: |
+      !failure() && !cancelled() &&
+      contains(fromJSON(needs._setup.outputs.packages), 'sonic-frameworks-bookmarks-edit')
+    uses: ./.github/workflows/build-package.yml
+    needs:
+      - _setup
+      - sonic-frameworks-autocomplete
+      - sonic-frameworks-bookmarks
+      - sonic-frameworks-cmake-modules
+      - sonic-frameworks-core-addons
+      - sonic-frameworks-crash-handler
+      - sonic-frameworks-doctools
+      - sonic-frameworks-icon-themes
+      - sonic-frameworks-internationalization
+      - sonic-frameworks-io
+      - sonic-frameworks-settings
+      - sonic-frameworks-settings-ui
+      - sonic-frameworks-text-codec
+      - sonic-frameworks-ui-components
+      - sonic-frameworks-widgets-addons
+      - sonic-frameworks-windowsystem
+      - sonic-frameworks-xml-gui
+    with:
+      package: sonic-frameworks-bookmarks-edit
       branch: ${{ inputs.branch }}
     secrets: inherit
 
@@ -1823,6 +1891,39 @@ jobs:
       branch: ${{ inputs.branch }}
     secrets: inherit
 
+  sonic-keyring-manager:
+    if: |
+      !failure() && !cancelled() &&
+      contains(fromJSON(needs._setup.outputs.packages), 'sonic-keyring-manager')
+    uses: ./.github/workflows/build-package.yml
+    needs:
+      - _setup
+      - sonic-frameworks-app-info
+      - sonic-frameworks-archive
+      - sonic-frameworks-auth
+      - sonic-frameworks-cmake-modules
+      - sonic-frameworks-core-addons
+      - sonic-frameworks-crash-handler
+      - sonic-frameworks-data-views
+      - sonic-frameworks-dbus
+      - sonic-frameworks-doctools
+      - sonic-frameworks-internationalization
+      - sonic-frameworks-io
+      - sonic-frameworks-keyring
+      - sonic-frameworks-quick-ui
+      - sonic-frameworks-settings
+      - sonic-frameworks-settings-ui
+      - sonic-frameworks-settings-utils
+      - sonic-frameworks-status-notification
+      - sonic-frameworks-text-codec
+      - sonic-frameworks-widgets-addons
+      - sonic-frameworks-windowsystem
+      - sonic-frameworks-xml-gui
+    with:
+      package: sonic-keyring-manager
+      branch: ${{ inputs.branch }}
+    secrets: inherit
+
   sonic-launcher-menu-edit:
     if: |
       !failure() && !cancelled() &&
@@ -2058,9 +2159,27 @@ jobs:
       - sonic-frameworks-widgets-addons
       - sonic-frameworks-windowsystem
       - sonic-frameworks-xml-gui
+      - sonic-partition-manager-core
       - sonic-polkit
     with:
       package: sonic-partition-manager
+      branch: ${{ inputs.branch }}
+    secrets: inherit
+
+  sonic-partition-manager-core:
+    if: |
+      !failure() && !cancelled() &&
+      contains(fromJSON(needs._setup.outputs.packages), 'sonic-partition-manager-core')
+    uses: ./.github/workflows/build-package.yml
+    needs:
+      - _setup
+      - sonic-frameworks-cmake-modules
+      - sonic-frameworks-core-addons
+      - sonic-frameworks-internationalization
+      - sonic-frameworks-widgets-addons
+      - sonic-polkit
+    with:
+      package: sonic-partition-manager-core
       branch: ${{ inputs.branch }}
     secrets: inherit
 
@@ -2349,7 +2468,6 @@ jobs:
       - sonic-frameworks-widgets-addons
       - sonic-frameworks-windowsystem
       - sonic-frameworks-xml-gui
-      - sonic-pipewire
       - sonic-quick-image-editor
     with:
       package: sonic-screenies
@@ -2718,6 +2836,43 @@ jobs:
       branch: ${{ inputs.branch }}
     secrets: inherit
 
+  sonic-text-editor:
+    if: |
+      !failure() && !cancelled() &&
+      contains(fromJSON(needs._setup.outputs.packages), 'sonic-text-editor')
+    uses: ./.github/workflows/build-package.yml
+    needs:
+      - _setup
+      - sonic-frameworks-addons-downloader
+      - sonic-frameworks-app-info
+      - sonic-frameworks-archive
+      - sonic-frameworks-autocomplete
+      - sonic-frameworks-bookmarks
+      - sonic-frameworks-cmake-modules
+      - sonic-frameworks-color-scheme
+      - sonic-frameworks-core-addons
+      - sonic-frameworks-crash-handler
+      - sonic-frameworks-dbus
+      - sonic-frameworks-doctools
+      - sonic-frameworks-gui-addons
+      - sonic-frameworks-icon-themes
+      - sonic-frameworks-internationalization
+      - sonic-frameworks-io
+      - sonic-frameworks-logging
+      - sonic-frameworks-settings
+      - sonic-frameworks-settings-ui
+      - sonic-frameworks-syntax-highlighting
+      - sonic-frameworks-text-editor
+      - sonic-frameworks-ui-components
+      - sonic-frameworks-user-feedback
+      - sonic-frameworks-widgets-addons
+      - sonic-frameworks-windowsystem
+      - sonic-frameworks-xml-gui
+    with:
+      package: sonic-text-editor
+      branch: ${{ inputs.branch }}
+    secrets: inherit
+
   sonic-theme-sdk:
     if: |
       !failure() && !cancelled() &&
@@ -2779,6 +2934,7 @@ jobs:
     needs:
       - _setup
       - sonic-activities
+      - sonic-connect
       - sonic-file-search-ui
       - sonic-frameworks-app-info
       - sonic-frameworks-bluetooth
@@ -3166,6 +3322,7 @@ jobs:
       - sonic-breeze
       - sonic-breeze-sddm
       - sonic-browser-integration
+      - sonic-connect
       - sonic-crypto-library
       - sonic-daemon
       - sonic-decoration
@@ -3185,6 +3342,7 @@ jobs:
       - sonic-frameworks-barcode
       - sonic-frameworks-bluetooth
       - sonic-frameworks-bookmarks
+      - sonic-frameworks-bookmarks-edit
       - sonic-frameworks-cmake-modules
       - sonic-frameworks-color-scheme
       - sonic-frameworks-core-addons
@@ -3254,6 +3412,7 @@ jobs:
       - sonic-interface-libraries
       - sonic-keybind-daemon
       - sonic-keyboard
+      - sonic-keyring-manager
       - sonic-launcher-menu-edit
       - sonic-login-manager
       - sonic-mobile-interface
@@ -3263,6 +3422,7 @@ jobs:
       - sonic-oxygen-icons
       - sonic-oxygen-sounds
       - sonic-partition-manager
+      - sonic-partition-manager-core
       - sonic-pipewire
       - sonic-plasma5-support-library
       - sonic-polkit
@@ -3292,6 +3452,7 @@ jobs:
       - sonic-system-stats
       - sonic-terminal
       - sonic-terminal-tools
+      - sonic-text-editor
       - sonic-theme-sdk
       - sonic-thunderbolt
       - sonic-tv-interface
