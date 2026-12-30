@@ -56,6 +56,7 @@ jobs:
       - sonic-frameworks-internationalization
       - sonic-frameworks-io
       - sonic-frameworks-keyring
+      - sonic-frameworks-logging
       - sonic-frameworks-quick-ui
       - sonic-frameworks-settings
       - sonic-frameworks-settings-utils
@@ -131,6 +132,7 @@ jobs:
       - sonic-frameworks-doctools
       - sonic-frameworks-internationalization
       - sonic-frameworks-keybind
+      - sonic-frameworks-logging
       - sonic-frameworks-qml-bridge
       - sonic-frameworks-quick-ui
       - sonic-frameworks-quick-ui-addons
@@ -322,6 +324,7 @@ jobs:
       - _setup
       - sonic-frameworks-cmake-modules
       - sonic-frameworks-internationalization
+      - sonic-frameworks-logging
     with:
       package: sonic-decoration
       branch: ${{ inputs.branch }}
@@ -337,8 +340,10 @@ jobs:
       - sonic-accounts-integration
       - sonic-activities
       - sonic-activities-stats
+      - sonic-daemon
       - sonic-frameworks-addons-downloader
       - sonic-frameworks-app-info
+      - sonic-frameworks-auth
       - sonic-frameworks-autocomplete
       - sonic-frameworks-bookmarks
       - sonic-frameworks-cmake-modules
@@ -349,7 +354,6 @@ jobs:
       - sonic-frameworks-dbus
       - sonic-frameworks-device-integration
       - sonic-frameworks-doctools
-      - sonic-frameworks-file-search
       - sonic-frameworks-gui-addons
       - sonic-frameworks-icon-themes
       - sonic-frameworks-internationalization
@@ -378,8 +382,10 @@ jobs:
       - sonic-interface-libraries
       - sonic-launcher-menu-edit
       - sonic-pipewire
+      - sonic-polkit
       - sonic-polkit-agent
       - sonic-power-management
+      - sonic-qt-accounts-library
       - sonic-system-monitor-library
       - sonic-system-settings
       - sonic-win
@@ -431,7 +437,9 @@ jobs:
       - sonic-frameworks-internationalization
       - sonic-frameworks-io
       - sonic-frameworks-keyring
+      - sonic-frameworks-logging
       - sonic-frameworks-notifications
+      - sonic-frameworks-progress-ui
       - sonic-frameworks-quick-ui
       - sonic-frameworks-settings
       - sonic-frameworks-settings-utils
@@ -493,12 +501,12 @@ jobs:
       - sonic-frameworks-device-integration
       - sonic-frameworks-doctools
       - sonic-frameworks-file-metadata
-      - sonic-frameworks-file-search
       - sonic-frameworks-gui-addons
       - sonic-frameworks-icon-themes
       - sonic-frameworks-internationalization
       - sonic-frameworks-io
       - sonic-frameworks-io-extras
+      - sonic-frameworks-logging
       - sonic-frameworks-notifications
       - sonic-frameworks-progress-ui
       - sonic-frameworks-settings
@@ -539,7 +547,7 @@ jobs:
       - _setup
       - sonic-frameworks-cmake-modules
       - sonic-frameworks-core-addons
-      - sonic-frameworks-doctools
+      - sonic-frameworks-internationalization
       - sonic-frameworks-quick-ui
       - sonic-frameworks-runner
       - sonic-frameworks-settings
@@ -606,6 +614,7 @@ jobs:
       - sonic-frameworks-core-addons
       - sonic-frameworks-doctools
       - sonic-frameworks-internationalization
+      - sonic-frameworks-logging
       - sonic-frameworks-settings
     with:
       package: sonic-frameworks-app-info
@@ -804,6 +813,7 @@ jobs:
     needs:
       - _setup
       - sonic-frameworks-cmake-modules
+      - sonic-frameworks-logging
     with:
       package: sonic-frameworks-data-views
       branch: ${{ inputs.branch }}
@@ -876,33 +886,11 @@ jobs:
       - sonic-frameworks-cmake-modules
       - sonic-frameworks-core-addons
       - sonic-frameworks-internationalization
+      - sonic-frameworks-logging
       - sonic-frameworks-settings
       - sonic-frameworks-text-codec
     with:
       package: sonic-frameworks-file-metadata
-      branch: ${{ inputs.branch }}
-    secrets: inherit
-
-  sonic-frameworks-file-search:
-    if: |
-      !failure() && !cancelled() &&
-      contains(fromJSON(needs._setup.outputs.packages), 'sonic-frameworks-file-search')
-    uses: ./.github/workflows/build-package.yml
-    needs:
-      - _setup
-      - sonic-frameworks-cmake-modules
-      - sonic-frameworks-core-addons
-      - sonic-frameworks-crash-handler
-      - sonic-frameworks-dbus
-      - sonic-frameworks-device-integration
-      - sonic-frameworks-doctools
-      - sonic-frameworks-file-metadata
-      - sonic-frameworks-idle-tracker
-      - sonic-frameworks-internationalization
-      - sonic-frameworks-io
-      - sonic-frameworks-settings
-    with:
-      package: sonic-frameworks-file-search
       branch: ${{ inputs.branch }}
     secrets: inherit
 
@@ -928,6 +916,7 @@ jobs:
     needs:
       - _setup
       - sonic-frameworks-cmake-modules
+      - sonic-frameworks-logging
     with:
       package: sonic-frameworks-holidays
       branch: ${{ inputs.branch }}
@@ -974,6 +963,7 @@ jobs:
       - _setup
       - sonic-frameworks-archive
       - sonic-frameworks-cmake-modules
+      - sonic-frameworks-logging
     with:
       package: sonic-frameworks-image-formats
       branch: ${{ inputs.branch }}
@@ -1001,6 +991,7 @@ jobs:
     needs:
       - _setup
       - sonic-frameworks-cmake-modules
+      - sonic-frameworks-logging
     with:
       package: sonic-frameworks-internationalization
       branch: ${{ inputs.branch }}
@@ -1029,6 +1020,7 @@ jobs:
       - sonic-frameworks-icon-themes
       - sonic-frameworks-internationalization
       - sonic-frameworks-keyring
+      - sonic-frameworks-logging
       - sonic-frameworks-progress-ui
       - sonic-frameworks-settings
       - sonic-frameworks-widgets-addons
@@ -1057,6 +1049,7 @@ jobs:
       - sonic-frameworks-doctools
       - sonic-frameworks-internationalization
       - sonic-frameworks-io
+      - sonic-frameworks-logging
       - sonic-frameworks-notifications
       - sonic-frameworks-settings
       - sonic-frameworks-settings-utils
@@ -1125,6 +1118,8 @@ jobs:
       - sonic-frameworks-dbus
       - sonic-frameworks-doctools
       - sonic-frameworks-internationalization
+      - sonic-frameworks-ipc
+      - sonic-frameworks-logging
       - sonic-frameworks-notifications
       - sonic-frameworks-settings
       - sonic-frameworks-widgets-addons
@@ -1460,6 +1455,8 @@ jobs:
       - sonic-frameworks-data-models
       - sonic-frameworks-doctools
       - sonic-frameworks-internationalization
+      - sonic-frameworks-ipc
+      - sonic-frameworks-logging
       - sonic-frameworks-settings
       - sonic-frameworks-windowsystem
     with:
@@ -1513,6 +1510,7 @@ jobs:
       - sonic-frameworks-gui-addons
       - sonic-frameworks-internationalization
       - sonic-frameworks-io
+      - sonic-frameworks-logging
       - sonic-frameworks-quick-ui
       - sonic-frameworks-settings
       - sonic-frameworks-settings-ui
@@ -1625,6 +1623,7 @@ jobs:
       - sonic-frameworks-gui-addons
       - sonic-frameworks-internationalization
       - sonic-frameworks-io
+      - sonic-frameworks-logging
       - sonic-frameworks-settings
       - sonic-frameworks-settings-ui
       - sonic-frameworks-spell-check
@@ -1738,6 +1737,7 @@ jobs:
     needs:
       - _setup
       - sonic-frameworks-cmake-modules
+      - sonic-frameworks-logging
     with:
       package: sonic-frameworks-windowsystem
       branch: ${{ inputs.branch }}
@@ -1757,6 +1757,7 @@ jobs:
       - sonic-frameworks-icon-themes
       - sonic-frameworks-internationalization
       - sonic-frameworks-keybind
+      - sonic-frameworks-logging
       - sonic-frameworks-settings
       - sonic-frameworks-settings-ui
       - sonic-frameworks-widgets-addons
@@ -1810,6 +1811,7 @@ jobs:
       - sonic-frameworks-core-addons
       - sonic-frameworks-dbus
       - sonic-frameworks-gui-addons
+      - sonic-frameworks-logging
       - sonic-frameworks-settings
       - sonic-frameworks-windowsystem
     with:
@@ -1834,6 +1836,7 @@ jobs:
       - sonic-frameworks-internationalization
       - sonic-frameworks-io
       - sonic-frameworks-keybind
+      - sonic-frameworks-logging
       - sonic-frameworks-notifications
       - sonic-frameworks-package
       - sonic-frameworks-quick-ui
@@ -1993,6 +1996,7 @@ jobs:
     uses: ./.github/workflows/build-package.yml
     needs:
       - _setup
+      - sonic-activities
       - sonic-audio-applet-pulse
       - sonic-file-search-ui
       - sonic-frameworks-addons-downloader
@@ -2006,6 +2010,8 @@ jobs:
       - sonic-frameworks-device-integration
       - sonic-frameworks-internationalization
       - sonic-frameworks-io
+      - sonic-frameworks-keybind
+      - sonic-frameworks-logging
       - sonic-frameworks-modemmanager
       - sonic-frameworks-networkmanager
       - sonic-frameworks-notifications
@@ -2021,9 +2027,10 @@ jobs:
       - sonic-interface-libraries
       - sonic-keyboard
       - sonic-network-manager
-      - sonic-pipewire
       - sonic-power-management
       - sonic-screen-library
+      - sonic-silver
+      - sonic-terminal-tools
       - sonic-win
       - sonic-workspace
     with:
@@ -2251,6 +2258,8 @@ jobs:
       - sonic-frameworks-dbus
       - sonic-frameworks-doctools
       - sonic-frameworks-internationalization
+      - sonic-frameworks-ipc
+      - sonic-frameworks-logging
       - sonic-frameworks-notifications
       - sonic-frameworks-quick-ui
       - sonic-frameworks-windowsystem
@@ -2435,6 +2444,7 @@ jobs:
     needs:
       - _setup
       - sonic-frameworks-cmake-modules
+      - sonic-frameworks-logging
     with:
       package: sonic-screen-library
       branch: ${{ inputs.branch }}
@@ -2960,6 +2970,7 @@ jobs:
       - sonic-interface-libraries
       - sonic-keyboard
       - sonic-screen-library
+      - sonic-silver
       - sonic-workspace
     with:
       package: sonic-tv-interface
@@ -3095,7 +3106,6 @@ jobs:
       - sonic-frameworks-dbus
       - sonic-frameworks-device-integration
       - sonic-frameworks-doctools
-      - sonic-frameworks-file-search
       - sonic-frameworks-gui-addons
       - sonic-frameworks-holidays
       - sonic-frameworks-icon-themes
@@ -3104,8 +3114,10 @@ jobs:
       - sonic-frameworks-io
       - sonic-frameworks-io-extras
       - sonic-frameworks-io-fuse
+      - sonic-frameworks-ipc
       - sonic-frameworks-keybind
       - sonic-frameworks-keyring
+      - sonic-frameworks-logging
       - sonic-frameworks-networkmanager
       - sonic-frameworks-notifications
       - sonic-frameworks-package
@@ -3131,6 +3143,8 @@ jobs:
       - sonic-keyboard
       - sonic-night-light
       - sonic-pipewire
+      - sonic-polkit-agent
+      - sonic-screen-library
       - sonic-screenlocker
       - sonic-silver-sound-theme
       - sonic-system-monitor-library
@@ -3354,7 +3368,6 @@ jobs:
       - sonic-frameworks-doctools
       - sonic-frameworks-feeds
       - sonic-frameworks-file-metadata
-      - sonic-frameworks-file-search
       - sonic-frameworks-gui-addons
       - sonic-frameworks-holidays
       - sonic-frameworks-icon-themes
